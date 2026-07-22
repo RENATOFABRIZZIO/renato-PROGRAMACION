@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominio Financiero & Habilidades del Futuro | Campaña Educativa</title>
+    <!-- Estilos CSS3 Integrados -->
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #059669;
+            --accent-hover: #047857;
+            --accent-light: #ecfdf5;
+            --bg-body: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-light: #f1f5f9;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+        }
+
+        /* Encabezado Principal / Hero Section */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f2027 100%);
+            color: #ffffff;
+            padding: 80px 20px 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            max-width: 750px;
+            margin: 0 auto 30px;
+            color: #cbd5e1;
+            font-weight: 300;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #ffffff;
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-cta:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.6);
+        }
+
+        /* Barra de Navegación */
+        nav {
+            background-color: var(--secondary);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 100%;
+        }
+
+        .nav-logo {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            margin-bottom: 50px;
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.9rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Layout Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+
+        .campaign-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background-color: var(--bg-body);
+            padding: 24px;
+            border-radius: 12px;
+            border-left: 5px solid var(--accent);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+
+        /* Caja de Enlace Externo */
+        .external-box {
+            background-color: var(--accent-light);
+            border: 1px solid #a7f3d0;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .external-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .external-link:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        /* Calculadora Interactiva JS */
+        .interactive-tool {
+            background: #f1f5f9;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .result-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: #ffffff;
+            border-radius: 8px;
+            font-weight: bold;
+            color: var(--accent);
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* Botón Volver Arriba */
+        #btn-back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: opacity 0.3s ease, transform 0.2s ease;
+            font-size: 1.2rem;
+            z-index: 999;
+        }
+
+        #btn-back-top:hover {
+            background-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            .hero-subtitle { font-size: 1rem; }
+            .mobile-menu-btn { display: block; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--secondary);
+                padding: 20px;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Principal -->
+    <header>
+        <h1 class="hero-title">Dominio Financiero y Habilidades Esenciales</h1>
+        <p class="hero-subtitle">Una mini campaña educativa diseñada para transformar tu vida a través de la inteligencia financiera, la autoeducación con libros, la comunicación y el arte de vender.</p>
+        <button class="btn-cta" onclick="scrollToSection('finanzas')">¡Inicia tu Transformación Hoy!</button>
+    </header>
+
+    <!-- Barra de Navegación -->
+    <nav>
+        <a href="#" class="nav-logo">Finanzas & Éxito</a>
+        <button class="mobile-menu-btn" id="menu-toggle" aria-label="Abrir menú">&#9776;</button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#finanzas">1. Finanzas</a></li>
+            <li><a href="#autoeducacion">2. Autoeducación</a></li>
+            <li><a href="#comunicacion">3. Comunicación</a></li>
+            <li><a href="#ventas">4. Arte de Vender</a></li>
+            <li><a href="#simulador">Simulador</a></li>
+            <li><a href="#recursos">Recursos</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+
+        <!-- Sección 1: Finanzas -->
+        <section id="finanzas">
+            <div class="grid-2">
+                <div>
+                    <h2>1. La Importancia Decisiva de las Finanzas</h2>
+                    <p>El dinero no es simplemente papel o un número en una pantalla; es una herramienta de libertad y autonomía personal. Dominar las finanzas personales permite tomar el control consciente de tus recursos, evitar trampas de endeudamiento y planificar un futuro con estabilidad económica.</p>
+                    <p style="margin-top: 12px;">Sin educación financiera, trabajas toda tu vida por dinero; con ella, haces que el dinero trabaje estratégicamente para ti.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80" alt="Gestión financiera personal y presupuesto" class="campaign-img">
+            </div>
+        </section>
+
+        <!-- Sección 2: Autoeducación con Libros -->
+        <section id="autoeducacion">
+            <h2>2. La Autoeducación a través de los Libros</h2>
+            <p>El sistema educativo tradicional rara vez enseña cómo gestionar o multiplicar el dinero. La autoeducación mediante la lectura constante de literatura especializada es la clave para cerrar esa brecha de conocimiento.</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Mente de Riqueza</h3>
+                    <p>Obras como <em>"Padre Rico, Padre Pobre"</em> transforman tu mentalidad, enseñándote la diferencia crucial entre activos y pasivos.</p>
+                </div>
+                <div class="card">
+                    <h3>Leyes del Ahorro</h3>
+                    <p>Clásicos como <em>"El Hombre más Rico de Babilonia"</em> exponen reglas atemporales sobre el hábito de pagarte a ti mismo primero.</p>
+                </div>
+                <div class="card">
+                    <h3>Psicología del Dinero</h3>
+                    <p>Libros de finanzas del comportamiento ayudan a comprender cómo nuestras emociones e impulsos condicionan nuestras decisiones económicas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Importancia de la Comunicación -->
+        <section id="comunicacion">
+            <h2>3. La Importancia de Saberse Comunicar</h2>
+            <p>Puedes tener la idea financiera más brillante o el proyecto más innovador, pero si no sabes expresarlo de forma clara y persuasiva, su valor se pierde. La comunicación asertiva es la habilidad puente para conectar con otros y liderar.</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Claridad de Ideas</h3>
+                    <p>Expresar tus pensamientos sin ambigüedades genera confianza inmediata en socios, clientes o empleadores.</p>
+                </div>
+                <div class="card">
+                    <h3>Escucha Activa</h3>
+                    <p>Comunicarse no es solo hablar; es entender profundamente las necesidades de los demás para ofrecer soluciones precisas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 4: Importancia de Vender -->
+        <section id="ventas">
+            <h2>4. El Arte de Saber Vender</h2>
+            <p>A menudo existe un prejuicio equivocado sobre las ventas. En realidad, vender es el acto de aportar valor y resolver problemas reales. Todos, en algún momento, nos vendemos a nosotros mismos: en una entrevista de trabajo, al presentar una idea o al negociar nuestros ingresos.</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Resolución de Problemas</h3>
+                    <p>Un gran vendedor identifica una necesidad no satisfecha y ofrece una solución ética y efectiva.</p>
+                </div>
+                <div class="card">
+                    <h3>Pitch Personal</h3>
+                    <p>Saber articular tu propuesta de valor personal abre puertas profesionales que los títulos universitarios por sí solos no garantizan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Interactiva: Simulador JS -->
+        <section id="simulador">
+            <h2>Simulador Interactivo de Ahorro e Inversión</h2>
+            <p>Calcula el potencial de guardar una pequeña cantidad mensual con disciplina financiera utilizando este simulador interactivo.</p>
+            <div class="interactive-tool">
+                <div class="form-group">
+                    <label for="ahorro-mensual">Monto de ahorro mensual ($):</label>
+                    <input type="number" id="ahorro-mensual" value="50" min="1">
+                </div>
+                <div class="form-group">
+                    <label for="anios">Plazo en años:</label>
+                    <input type="number" id="anios" value="5" min="1" max="40">
+                </div>
+                <button class="btn-cta" style="padding: 10px 20px; font-size: 0.95rem;" onclick="calcularAhorro()">Calcular Proyección</button>
+                <div class="result-box" id="resultado-ahorro">
+                    Resultado: Guardarás $3,000 en 5 años.
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 5: Recurso Enlace Externo -->
+        <section id="recursos">
+            <h2>5. Recursos Externos de Formación</h2>
+            <p>Sigue profundizando tu conocimiento a través de plataformas oficiales y reconocidas internacionalmente sobre alfabetización financiera.</p>
+            <div class="external-box">
+                <p><strong>Organización para la Cooperación y el Desarrollo Económicos (OECD):</strong></p>
+                <p>Accede a estudios, diagnósticos e instrumentos educativos gratuitos sobre competencia financiera para estudiantes y jóvenes.</p>
+                <a href="https://www.oecd.org/financial/education/" target="_blank" rel="noopener noreferrer" class="external-link">
+                    Visitar Red Internacional de Educación Financiera de la OECD &rarr;
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Botón Flotante Volver Arriba -->
+    <button id="btn-back-top" title="Volver arriba">&#8593;</button>
+
+    <!-- Pie de Página -->
+    <footer>
+        <p>&copy; 2026 Campaña Educativa sobre Finanzas y Habilidades Directivas. Proyecto Académico.</p>
+    </footer>
+
+    <!-- Lógica JavaScript Integrada -->
+    <script>
+        // Menu Hamburguesa Móvil
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Desplazamiento Suave
+        function scrollToSection(id) {
+            const section = document.getElementById(id);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Botón Volver Arriba
+        const btnBackTop = document.getElementById('btn-back-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                btnBackTop.style.display = 'flex';
+            } else {
+                btnBackTop.style.display = 'none';
+            }
+        });
+
+        btnBackTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Calculadora de Ahorro
+        function calcularAhorro() {
+            const ahorroMensual = parseFloat(document.getElementById('ahorro-mensual').value) || 0;
+            const anios = parseInt(document.getElementById('anios').value) || 0;
+            
+            const total = ahorroMensual * 12 * anios;
+            const resultadoBox = document.getElementById('resultado-ahorro');
+            
+            resultadoBox.innerHTML = `Resultado: Acumularás <strong>$${total.toLocaleString('es-ES')}</strong> ahorrando durante ${anios} año(s).`;
+        }
+    </script>
+
+</body>
+</html>
